@@ -15,9 +15,17 @@ Deploy **google/gemma-3-4b-it** as **text-only** (no vision) with [TensorRT-LLM]
    ```bash
    trtllm-serve /workspace/gemma-3-4b-it-text --max_num_tokens 4096 --max_seq_len 4096 --host 0.0.0.0
    ```
+   Or for **2-GPU tensor parallel**:
+   ```bash
+   ./run_serve_tp2.sh /workspace/gemma-3-4b-it-text 8000
+   ```
 4. **Benchmark** with [AIPerf](https://github.com/ai-dynamo/aiperf) (e.g. 150 in / 50 out tokens):
    ```bash
    docker exec <container_id> /workspace/run_aiperf_inside_container.sh
+   ```
+   For a concurrency sweep:
+   ```bash
+   ./run_aiperf_benchmark_matrix.sh http://localhost:18000 gemma-3-4b-it-text
    ```
 
 ## Contents
@@ -27,8 +35,10 @@ Deploy **google/gemma-3-4b-it** as **text-only** (no vision) with [TensorRT-LLM]
 | `convert_gemma3_4b_to_text_only.py` | Converts VLM checkpoint → text-only (config + weights). |
 | `download_gemma_3_4b.sh` | Downloads the model (e.g. from NGC). |
 | `run_serve_low_mem.sh` | Serves with `--max_num_tokens 4096 --max_seq_len 4096 --host 0.0.0.0`. |
+| `run_serve_tp2.sh` | Serves with `--tp_size 2` across 2 GPUs (defaults `CUDA_VISIBLE_DEVICES=0,1`). |
 | `run_aiperf_inside_container.sh` | AIPerf benchmark (150 ISL, 50 OSL) inside the container. |
 | `run_aiperf_benchmark.sh` | AIPerf benchmark from the host. |
+| `run_aiperf_benchmark_matrix.sh` | Runs AIPerf at multiple concurrencies and stores logs under `artifacts/`. |
 | [README_Gemma3_4B_TRTLLM.md](README_Gemma3_4B_TRTLLM.md) | Full documentation (config, serving, Docker, AIPerf). |
 
 ## Requirements

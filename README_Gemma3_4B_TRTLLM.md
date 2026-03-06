@@ -150,6 +150,34 @@ aiperf profile --model gemma-3-4b-it-text --url http://localhost:18000 --endpoin
 
 Adjust `--concurrency`, `--request-count`, `--benchmark-duration`, or `--request-rate` as needed. See [AIPerf CLI options](https://github.com/ai-dynamo/aiperf/blob/main/docs/cli_options.md).
 
+### Tensor parallel on 2 GPUs (TP=2)
+
+To run the text-only model across two GPUs, set tensor parallel size to 2 and expose only two devices:
+
+```bash
+# Inside container (/workspace)
+./run_serve_tp2.sh /workspace/gemma-3-4b-it-text 8000
+```
+
+Equivalent direct command:
+
+```bash
+CUDA_VISIBLE_DEVICES=0,1 trtllm-serve /workspace/gemma-3-4b-it-text \
+  --tp_size 2 --max_num_tokens 4096 --max_seq_len 4096 --host 0.0.0.0 --port 8000
+```
+
+If your two target GPUs are different indices, set `CUDA_VISIBLE_DEVICES` first (for example `2,3`).
+
+### TP=2 benchmark sweep
+
+After the TP=2 server is healthy, run a multi-concurrency sweep:
+
+```bash
+./run_aiperf_benchmark_matrix.sh http://localhost:18000 gemma-3-4b-it-text
+```
+
+This writes per-concurrency logs to `artifacts/bench_tp2_<timestamp>/`.
+
 ## References in the repo
 
 - **Gemma 3 1B (text)** example and config:  
