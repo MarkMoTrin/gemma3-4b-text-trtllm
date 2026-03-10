@@ -29,6 +29,9 @@ Deploy **google/gemma-3-4b-it** as **text-only** (no vision) with [TensorRT-LLM]
 | `run_serve_low_mem.sh` | Serves with `--max_num_tokens 4096 --max_seq_len 4096 --host 0.0.0.0`. |
 | `run_aiperf_inside_container.sh` | AIPerf benchmark (150 ISL, 50 OSL) inside the container. |
 | `run_aiperf_benchmark.sh` | AIPerf benchmark from the host. |
+| `BENCHMARKS.md` | A100 baseline benchmark report (AIPerf). |
+| `BENCHMARKS_H100.md` | H100 benchmark report (AIPerf). |
+| `BENCHMARKS_A100_H100_H200.md` | A100 vs H100 vs H200 benchmark comparison. |
 | [README_Gemma3_4B_TRTLLM.md](README_Gemma3_4B_TRTLLM.md) | Full documentation (config, serving, Docker, AIPerf). |
 
 ## Requirements
